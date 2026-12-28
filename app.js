@@ -1,4 +1,4 @@
-import { buildHwp } from './hwp.js';
+import { buildHwp, previewHwp } from './hwp.js';
 import { uid, load, save, normalize, allItems, totalMax, memberText, presenterText } from './data.js';
 
 let state = load();
@@ -77,8 +77,10 @@ const views = {
     return `<section><h2>HWP 저장</h2>
         <p>참가팀 ${state.teams.length}팀, 심사원 ${state.judges.length}명의 심사표를 만듭니다. 점수 칸은 비워 둡니다.</p>
         <div class="row">
-        <select id="exportJudge"><option value="">전체 심사원</option>${state.judges.map((j) => `<option value="${j.id}">${esc(j.name)}</option>`).join('')}</select>
-        <button class="primary" data-act="exportHwp">HWP 저장</button></div></section>
+        <select id="exportJudge" data-change="exportJudge"><option value="">전체 심사원</option>${state.judges.map((j) => `<option value="${j.id}">${esc(j.name)}</option>`).join('')}</select>
+        <button class="primary" data-act="exportHwp">HWP 저장</button>
+        <button data-act="preview">미리보기</button></div>
+        <div id="preview"></div></section>
       <section><h2>백업</h2><div class="row">
         <button data-act="backup">백업 파일 저장</button>
         <label>백업 불러오기 <input type="file" accept=".json" data-change="restore"></label></div>
@@ -145,6 +147,25 @@ const actions = {
   backup() {
     download(JSON.stringify(state, null, 2), '심사데이터.json', 'application/json');
   },
+  async preview(_, button) {
+    const box = $('#preview');
+    const judgeId = $('#exportJudge').value;
+    button.disabled = true;
+    box.textContent = '미리보기를 만드는 중입니다…';
+    try {
+      const pages = await previewHwp(state, judgeId || null);
+      // 만드는 사이에 선택이 바뀌었으면 버린다
+      if (!box.isConnected || $('#exportJudge').value !== judgeId) return;
+      // 쪽마다 img 로 넣어야 SVG 안의 id 가 서로 겹치지 않는다
+      box.innerHTML = `<p class="muted">총 ${pages.length}쪽. 한글에서 여는 모양과 글꼴·줄바꿈이 조금 다를 수 있습니다.</p>`
+        + pages.map((svg, i) => `<img class="page" alt="${i + 1}쪽" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`).join('');
+    } catch (e) {
+      console.error(e);
+      box.textContent = '미리보기를 만들지 못했습니다: ' + (e.message ?? e);
+    } finally {
+      button.disabled = false;
+    }
+  },
   async exportHwp(_, button) {
     const judgeId = $('#exportJudge').value;
     button.disabled = true;
@@ -160,6 +181,7 @@ const actions = {
 };
 
 const changes = {
+  exportJudge() { $('#preview').textContent = ''; },
   groupName(el) { state.groups.find((g) => g.id === el.dataset.group).name = el.value.trim(); commit(); },
   groupMax(el) { state.groups.find((g) => g.id === el.dataset.group).max = Math.max(Number(el.value) || 0, 0); commit(); },
   itemName(el) { findItem(el.dataset.item).name = el.value.trim(); commit(); },

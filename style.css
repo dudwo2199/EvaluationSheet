@@ -20,4 +20,5 @@ td input, td select { padding: 4px 6px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
 .num { width: 76px; }
 .short { width: 100px; }
+.page { display: block; width: 100%; height: auto; margin-top: 12px; border: 1px solid #c3c8d1; background: #fff; }
 .muted { color: #667085; font-size: .9rem; }

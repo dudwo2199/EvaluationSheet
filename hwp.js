@@ -127,3 +127,15 @@ export async function buildHwp(state, judgeId) {
     doc.free();
   }
 }
+
+// 저장할 파일을 그대로 그려 쪽마다 SVG 문자열로 돌려준다
+export async function previewHwp(state, judgeId) {
+  const bytes = await buildHwp(state, judgeId);
+  const lib = await loadLibrary();
+  const doc = new lib.HwpDocument(bytes);
+  try {
+    return Array.from({ length: doc.pageCount() }, (_, i) => doc.renderPageSvg(i));
+  } finally {
+    doc.free();
+  }
+}
