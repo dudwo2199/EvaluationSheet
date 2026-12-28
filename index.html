@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>심사표</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title"></h1>
+    <button type="button" data-act="editTitle">제목 수정</button>
+  </header>
+  <nav id="tabs">
+    <button type="button" data-tab="judges">심사원</button>
+    <button type="button" data-tab="teams">참가팀</button>
+    <button type="button" data-tab="criteria">심사 항목</button>
+    <button type="button" data-tab="result">내보내기</button>
+  </nav>
+  <main id="view"></main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

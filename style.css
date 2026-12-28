@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { font-family: "Malgun Gothic", system-ui, sans-serif; margin: 0 auto; max-width: 1280px; padding: 16px; color: #1d2330; background: #f6f7f9; }
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; margin: 16px 0; border-bottom: 2px solid #d5d9e0; }
+nav button { border: 0; background: none; border-radius: 6px 6px 0 0; }
+nav button.on { background: #2f5fd0; color: #fff; }
+button, input, select { font: inherit; padding: 6px 10px; border: 1px solid #c3c8d1; border-radius: 6px; background: #fff; color: inherit; }
+button, select { cursor: pointer; }
+button.primary { background: #2f5fd0; border-color: #2f5fd0; color: #fff; }
+button.danger { color: #b3261e; }
+button:disabled { opacity: .6; cursor: wait; }
+section { background: #fff; border: 1px solid #e0e3e9; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { border: 1px solid #d5d9e0; padding: 5px 7px; text-align: center; }
+th { background: #eef1f7; white-space: nowrap; }
+td input, td select { padding: 4px 6px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.num { width: 76px; }
+.short { width: 100px; }
+.muted { color: #667085; font-size: .9rem; }
