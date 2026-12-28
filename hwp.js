@@ -70,8 +70,11 @@ function judgeSheet(out, state, judge) {
 
   for (const page of chunk(numbered, TEAMS_PER_PAGE)) {
     out.newPage();
-    out.line(state.title, { align: 'center', size: 16, bold: true });
-    out.line(`심사위원:  ${judge.name} (인)`, { align: 'right', size: 12 });
+    // 원본처럼 제목과 심사위원 확인란은 심사위원마다 첫 쪽에만 넣는다
+    if (page[0].no === 1) {
+      out.line(state.title, { align: 'center', size: 16, bold: true });
+      out.line(`심사위원:  ${judge.name} (인)`, { align: 'right', size: 12 });
+    }
     out.line(`배점: ${state.grades}`);
 
     const cells = [];
