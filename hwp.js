@@ -51,9 +51,15 @@ function writer(doc) {
       [...cells].sort((a, b) => a.row - b.row || a.col - b.col).forEach((c, index) => {
         const text = String(c.text ?? '');
         if (!text) return;
-        doc.insertTextInCell(0, paraIdx, controlIdx, index, 0, 0, text);
-        doc.applyCharFormatInCell(0, paraIdx, controlIdx, index, 0, 0, text.length, JSON.stringify({ fontSize: 900, bold: !!c.bold }));
-        doc.applyParaFormatInCell(0, paraIdx, controlIdx, index, 0, JSON.stringify({ alignment: 'center' }));
+        // '|' 를 적은 곳에서 줄을 바꾼다. 칸 안의 한 줄이 문단 하나다.
+        text.split('|').forEach((part, p) => {
+          if (p > 0) doc.splitParagraphInCell(0, paraIdx, controlIdx, index, p - 1, doc.getCellParagraphLength(0, paraIdx, controlIdx, index, p - 1));
+          if (part) {
+            doc.insertTextInCell(0, paraIdx, controlIdx, index, p, 0, part);
+            doc.applyCharFormatInCell(0, paraIdx, controlIdx, index, p, 0, part.length, JSON.stringify({ fontSize: 900, bold: !!c.bold }));
+          }
+          doc.applyParaFormatInCell(0, paraIdx, controlIdx, index, p, JSON.stringify({ alignment: 'center' }));
+        });
       });
       // splitParagraph 는 표까지 다음 문단으로 옮기므로 새 문단을 뒤에 붙인다
       if (last() === paraIdx) doc.insertParagraph(0, paraIdx + 1);

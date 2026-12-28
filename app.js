@@ -58,7 +58,8 @@ const views = {
   },
 
   criteria() {
-    return `${state.groups.map((g) => `<section>
+    return `<p class="muted">이름에 | 를 넣으면 HWP 표에서 그 자리에 줄이 바뀝니다. 예: KG|Store</p>
+      ${state.groups.map((g) => `<section>
         <div class="row"><input data-change="groupName" data-group="${g.id}" value="${esc(g.name)}" aria-label="분류 이름">
           총 <input class="num" type="number" min="0" data-change="groupMax" data-group="${g.id}" value="${g.max}" aria-label="분류 배점">점
           <button class="danger" data-act="delGroup" data-group="${g.id}">분류 삭제</button></div>
