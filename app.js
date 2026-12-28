@@ -1,3 +1,4 @@
+import { buildHwp } from './hwp.js';
 import { uid, load, save, normalize, allItems, totalMax, memberText, presenterText } from './data.js';
 
 let state = load();
@@ -148,7 +149,6 @@ const actions = {
     const judgeId = $('#exportJudge').value;
     button.disabled = true;
     try {
-      const { buildHwp } = await import('./hwp.js');
       download(await buildHwp(state, judgeId || null), '심사표.hwp', 'application/x-hwp');
     } catch (e) {
       console.error(e);
