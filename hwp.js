@@ -3,6 +3,9 @@ import { allItems, totalMax, memberText, presenterText } from './data.js';
 
 const CDN = 'https://cdn.jsdelivr.net/npm/@rhwp/core@0.9.3/';
 const TEAMS_PER_PAGE = 10;
+const GRAY = '#d9d9d9';
+const LINE = { type: 1, width: 4, color: '#000000' }; // 검정 실선, 기본보다 굵게
+const BORDERS = { borderLeft: LINE, borderRight: LINE, borderTop: LINE, borderBottom: LINE };
 
 let library;
 function loadLibrary() {
@@ -36,7 +39,7 @@ function writer(doc) {
       doc.splitParagraph(0, p, text.length);
     },
 
-    // cells: { row, col, rowSpan?, colSpan?, text, bold? }  — 병합된 칸은 왼쪽 위만 적는다
+    // cells: { row, col, rowSpan?, colSpan?, text, bold?, shade? }  — 병합된 칸은 왼쪽 위만 적는다
     table(widths, heights, cells) {
       const made = JSON.parse(doc.createTableEx(JSON.stringify({
         sectionIdx: 0, paraIdx: last(), charOffset: 0, treatAsChar: true,
@@ -49,6 +52,8 @@ function writer(doc) {
       }
       // 병합 뒤 칸 번호는 남은 칸을 행 우선으로 센 순서다
       [...cells].sort((a, b) => a.row - b.row || a.col - b.col).forEach((c, index) => {
+        const fill = c.shade ? { fillType: 'solid', fillColor: GRAY } : {};
+        doc.setCellProperties(0, paraIdx, controlIdx, index, JSON.stringify({ ...BORDERS, ...fill }));
         const text = String(c.text ?? '');
         if (!text) return;
         // '|' 를 적은 곳에서 줄을 바꾼다. 칸 안의 한 줄이 문단 하나다.
@@ -100,6 +105,9 @@ function judgeSheet(out, state, judge) {
         ...items.map(() => ''), '', ''];
       values.forEach((text, c) => cells.push({ row: i + 2, col: c, text }));
     });
+
+    // 머리글 두 줄과 총점 열은 회색
+    for (const c of cells) c.shade = c.row < 2 || c.col === widths.length - 1;
 
     out.table(widths, [2200, 2600, ...page.map(() => 3800)], cells);
   }
